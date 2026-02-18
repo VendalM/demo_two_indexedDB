@@ -1,0 +1,265 @@
+<div class="offline-db-container">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-icon">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          <path d="M12 2v20"/>
+          <path d="M2 12h20"/>
+        </svg>
+      </div>
+      <h1 class="hero-title">Управление Offline Базами Данных</h1>
+      <p class="hero-subtitle">Создавайте локальные хранилища для работы без интернета</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Control Card -->
+    <div class="control-card">
+      <div class="card-header">
+        <div class="card-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <h2>Конфигурация Хранилищ</h2>
+      </div>
+
+      <!-- Toggle Switch -->
+      <div class="toggle-section">
+        <div class="toggle-wrapper">
+          <label class="toggle-label">
+            <input
+              type="checkbox"
+              class="toggle-checkbox"
+              [checked]="isOptionalDBCreated"
+              (change)="toggleOptionalDB($event)"
+              id="db-toggle">
+            <span class="toggle-slider"></span>
+          </label>
+          <div class="toggle-text">
+            <span class="toggle-title">Дополнительная База Данных</span>
+            <span class="toggle-description">
+              {{ isOptionalDBCreated ? 'Включено' : 'Выключено' }} -
+              {{ isOptionalDBCreated ? 'создает вторую БД для расширенного хранения' : 'используется только основная БД' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="status-indicator" [class.active]="isOptionalDBCreated">
+          <span class="status-dot"></span>
+          <span class="status-text">
+            {{ isOptionalDBCreated ? 'Две базы данных активны' : 'Одна база данных активна' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Database Info -->
+      <div class="databases-info">
+        <!-- Main DB Card -->
+        <div class="db-card main-db">
+          <div class="db-card-header">
+            <div class="db-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+              </svg>
+            </div>
+            <h3>Основная База Данных</h3>
+            <span class="db-badge always">Всегда активна</span>
+          </div>
+          <div class="db-card-body">
+            <ul class="db-features">
+              <li><span class="check-icon">✓</span> Хранение пользовательских данных</li>
+              <li><span class="check-icon">✓</span> Настройки приложения</li>
+              <li><span class="check-icon">✓</span> Кэширование контента</li>
+              <li><span class="check-icon">✓</span> Автоматическое создание</li>
+            </ul>
+            <div class="db-stats">
+              <div class="stat">
+                <span class="stat-label">Тип:</span>
+                <span class="stat-value">IndexedDB</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Имя:</span>
+                <span class="stat-value">MainStorage</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional DB Card -->
+        <div class="db-card optional-db" [class.disabled]="!isOptionalDBCreated">
+          <div class="db-card-header">
+            <div class="db-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>Дополнительная База Данных</h3>
+            <span class="db-badge optional" [class.active]="isOptionalDBCreated">
+              {{ isOptionalDBCreated ? 'Активна' : 'Неактивна' }}
+            </span>
+          </div>
+          <div class="db-card-body">
+            <ul class="db-features">
+              <li [class.disabled]="!isOptionalDBCreated">
+                <span class="check-icon" [class.disabled]="!isOptionalDBCreated">✓</span>
+                Расширенная история действий
+              </li>
+              <li [class.disabled]="!isOptionalDBCreated">
+                <span class="check-icon" [class.disabled]="!isOptionalDBCreated">✓</span>
+                Аналитика и метрики
+              </li>
+              <li [class.disabled]="!isOptionalDBCreated">
+                <span class="check-icon" [class.disabled]="!isOptionalDBCreated">✓</span>
+                Резервные копии данных
+              </li>
+              <li [class.disabled]="!isOptionalDBCreated">
+                <span class="check-icon" [class.disabled]="!isOptionalDBCreated">✓</span>
+                Создается по запросу
+              </li>
+            </ul>
+            <div class="db-stats">
+              <div class="stat">
+                <span class="stat-label">Тип:</span>
+                <span class="stat-value">IndexedDB</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Имя:</span>
+                <span class="stat-value">OptionalStorage</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">Статус:</span>
+                <span class="stat-value status" [class.active]="isOptionalDBCreated">
+                  {{ isOptionalDBCreated ? 'Готова' : 'Отключена' }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button
+          class="btn btn-primary"
+          (click)="testDatabases()"
+          [disabled]="!isMainDBCreated">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          Протестировать подключение
+        </button>
+
+        <button
+          class="btn btn-secondary"
+          (click)="addTestData()"
+          [disabled]="!isMainDBCreated">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Добавить тестовые данные
+        </button>
+
+        <button
+          class="btn btn-outline"
+          (click)="clearAllData()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          Очистить все данные
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Panel -->
+    <div class="status-panel">
+      <div class="status-header">
+        <h3>Статус Системы</h3>
+        <div class="time-indicator">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          {{ currentTime | date:'HH:mm:ss' }}
+        </div>
+      </div>
+
+      <div class="status-items">
+        <div class="status-item" [class.success]="isMainDBCreated">
+          <div class="status-item-icon">
+            <span *ngIf="isMainDBCreated">✓</span>
+            <span *ngIf="!isMainDBCreated">⌛</span>
+          </div>
+          <div class="status-item-content">
+            <span class="status-item-title">Основная БД</span>
+            <span class="status-item-desc">
+              {{ isMainDBCreated ? 'Создана и готова к работе' : 'Инициализация...' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="status-item" [class.success]="isOptionalDBCreated">
+          <div class="status-item-icon">
+            <span *ngIf="isOptionalDBCreated">✓</span>
+            <span *ngIf="!isOptionalDBCreated">○</span>
+          </div>
+          <div class="status-item-content">
+            <span class="status-item-title">Дополнительная БД</span>
+            <span class="status-item-desc">
+              {{ isOptionalDBCreated ? 'Активна' : 'Неактивна' }}
+            </span>
+          </div>
+        </div>
+
+        <div class="status-item" [class.success]="lastOperationSuccess">
+          <div class="status-item-icon">
+            <span *ngIf="lastOperationSuccess">✓</span>
+            <span *ngIf="!lastOperationSuccess">!</span>
+          </div>
+          <div class="status-item-content">
+            <span class="status-item-title">Последняя операция</span>
+            <span class="status-item-desc">{{ lastOperationMessage }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Log Console -->
+      <div class="log-console">
+        <div class="log-header">
+          <h4>Журнал операций</h4>
+          <button class="btn-text" (click)="clearLogs()">
+            Очистить логи
+          </button>
+        </div>
+        <div class="log-content">
+          <div *ngFor="let log of operationLogs" class="log-entry" [class]="log.type">
+            <span class="log-time">{{ log.timestamp | date:'HH:mm:ss' }}</span>
+            <span class="log-message">{{ log.message }}</span>
+          </div>
+          <div *ngIf="operationLogs.length === 0" class="log-empty">
+            Журнал операций пуст
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>Offline Storage Manager • Все данные хранятся локально в вашем браузере</p>
+    <div class="footer-links">
+      <span>Размер основной БД: {{ mainDBSize | number:'1.2-2' }} MB</span>
+      <span>•</span>
+      <span>Всего операций: {{ operationLogs.length }}</span>
+      <span>•</span>
+      <span>Последнее обновление: {{ lastUpdate | date:'short' }}</span>
+    </div>
+  </div>
+</div>

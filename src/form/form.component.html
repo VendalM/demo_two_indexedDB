@@ -1,0 +1,53 @@
+<div class="login-form">
+  <!-- Основной контент формы -->
+  <div class="login-form__content">
+    <h1 class="login-form__title">Войти в личный кабинет</h1>
+
+    <div class="login-form__image-wrapper">
+      <!-- Здесь будет иллюстрация -->
+    </div>
+
+    <form class="login-form__form" action="/login" method="POST">
+      <div class="login-form__field">
+        <input
+          type="text"
+          class="login-form__input"
+          name="email-phone"
+          placeholder="Email/Телефон"
+          required>
+        <span class="login-form__hint" aria-hidden="true">i</span>
+      </div>
+
+      <div class="login-form__forgot-link">
+        <a href="/forgot-password" class="login-form__link">Не удаётся войти?</a>
+      </div>
+
+      <div class="login-form__field">
+        <input
+          type="password"
+          class="login-form__input"
+          name="password"
+          placeholder="Пароль"
+          required>
+        <span class="login-form__eye" aria-hidden="true"></span>
+      </div>
+
+      <button type="submit" class="login-form__button">
+        <span>Войти</span>
+        <span>→</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Футер с ? и копирайтом -->
+  <div class="login-form__footer">
+    <div class="login-form__footer-left">
+      <div class="login-form__help">
+        <span class="login-form__help-icon">?</span>
+      </div>
+    </div>
+    <div class="login-form__footer-right">
+      <p class="login-form__copyright">Copyright © 2024 SPBlink</p>
+    </div>
+  </div>
+</div>

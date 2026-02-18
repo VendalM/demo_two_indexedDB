@@ -1,0 +1,344 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+
+.login-form {
+  width: 100%;
+  max-width: 400px;
+  padding: 0 20px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-height: 100vh;
+}
+
+.login-form__content {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/** Заголовок формы */
+.login-form__title {
+  margin-bottom: 30px;
+  font-size: 26px;
+  color: #333;
+  font-weight: 600;
+  text-align: center;
+
+  @media (max-width: 480px) {
+    font-size: 24px;
+    margin-bottom: 25px;
+  }
+}
+
+/** Обёртка для изображения */
+.login-form__image-wrapper {
+  width: 100%;
+  height: 140px;
+  margin-bottom: 20px;
+  background: url('/public/Screenshot_7.png') center center no-repeat;
+  background-size: cover;
+  border: 2px solid #000;
+
+  @media (max-width: 480px) {
+    height: 120px;
+    margin-bottom: 15px;
+  }
+}
+
+.login-form__form {
+  width: 100%;
+}
+
+/** Поле ввода */
+.login-form__field {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+/** Стили для input */
+.login-form__input {
+  width: 100%;
+  padding: 12px 40px 12px 16px;
+  font-size: 15px;
+  background-color: #f5f5f5;
+  border: none;
+  border-bottom: 2px solid #cccccc;
+  transition: border-bottom-color 0.2s;
+
+  &::placeholder {
+    color: #999;
+    font-weight: 300;
+  }
+
+  &:focus {
+    outline: none;
+    border-bottom-color: #007bff;
+  }
+
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus,
+  &:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 30px #f5f5f5 inset !important;
+    box-shadow: 0 0 0 30px #f5f5f5 inset !important;
+    background-color: #f5f5f5 !important;
+    -webkit-text-fill-color: #333 !important;
+  }
+
+  @media (max-width: 480px) {
+    padding: 10px 40px 10px 14px;
+    font-size: 14px;
+  }
+}
+
+/** Иконка подсказки (i в кружочке) */
+.login-form__hint {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #aaa;
+  border-radius: 50%;
+  font-family: 'Times New Roman', serif;
+  font-size: 12px;
+  font-weight: 600;
+  font-style: italic;
+  color: #aaa;
+  background-color: transparent;
+  cursor: help;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #666;
+    color: #666;
+  }
+
+  @media (max-width: 480px) {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    right: 12px;
+  }
+}
+
+/** Ссылка «Не удаётся войти?» */
+.login-form__forgot-link {
+  text-align: right;
+  margin-bottom: 12px;
+}
+
+.login-form__link {
+  color: #8a2be2;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+
+  &:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 13px;
+  }
+}
+
+/** Иконка глаза для показа пароля */
+.login-form__eye {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #aaa;
+    border-radius: 70% 15%;
+    transform: rotate(45deg);
+    transition: border-color 0.2s;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 6px;
+    height: 6px;
+    background-color: #aaa;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+  }
+
+  &:hover::before {
+    border-color: #666;
+  }
+
+  &:hover::after {
+    background-color: #666;
+  }
+
+  @media (max-width: 480px) {
+    right: 12px;
+    width: 18px;
+    height: 18px;
+
+    &::before {
+      width: 14px;
+      height: 14px;
+      top: 1px;
+      left: 1px;
+    }
+
+    &::after {
+      top: 6px;
+      left: 6px;
+      width: 5px;
+      height: 5px;
+    }
+  }
+}
+
+/** Кнопка входа */
+.login-form__button {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+
+  @media (max-width: 480px) {
+    padding: 11px 16px;
+    font-size: 15px;
+  }
+}
+
+.login-form__button-text {
+  display: block;
+}
+
+.login-form__button-arrow {
+  display: block;
+  font-size: 18px;
+  line-height: 1;
+
+  @media (max-width: 480px) {
+    font-size: 17px;
+  }
+}
+
+/** Футер */
+.login-form__footer {
+  width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 20px 0;
+
+  @media (max-width: 480px) {
+    padding: 15px 0;
+  }
+}
+
+.login-form__footer-left {
+  width: 36px;
+
+  @media (max-width: 480px) {
+    width: 32px;
+  }
+}
+
+.login-form__footer-right {
+  flex: 1;
+  text-align: center;
+}
+
+/** Элемент помощи (вопросительный знак) */
+.login-form__help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: #8a2be2;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: help;
+  transition: opacity 0.2s;
+  border: none;
+  border-radius: 8px;
+
+  &:hover {
+    opacity: 0.8;
+  }
+
+  @media (max-width: 480px) {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    border-radius: 6px;
+  }
+}
+
+/** Копирайт */
+.login-form__copyright {
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1;
+
+  @media (max-width: 480px) {
+    font-size: 11px;
+  }
+}
